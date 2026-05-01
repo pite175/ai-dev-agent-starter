@@ -1,0 +1,37 @@
+name: Weekly Agent Report
+
+on:
+  schedule:
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+jobs:
+  weekly-report:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate weekly report
+        run: python scripts/generate_weekly_report.py
+
+      - name: Commit report if changed
+        run: |
+          git config user.name "ai-dev-agent-bot"
+          git config user.email "ai-dev-agent-bot@example.com"
+          git add runs/weekly || true
+          git diff --cached --quiet || git commit -m "chore: add weekly agent report"
+          git push || true

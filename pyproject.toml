@@ -1,0 +1,22 @@
+[project]
+name = "ai-dev-agent-starter"
+version = "0.1.0"
+description = "A multi-agent AI developer workflow for planning, coding, testing, reviewing and documentation."
+requires-python = ">=3.10"
+dependencies = [
+  "click>=8.1.7",
+  "pydantic>=2.7.0",
+  "python-dotenv>=1.0.1",
+  "requests>=2.31.0",
+  "pytest>=8.2.0",
+  "rich>=13.7.1"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
